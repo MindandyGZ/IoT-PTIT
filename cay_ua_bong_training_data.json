@@ -1,0 +1,234 @@
+[
+  {
+    "do_am": 65,
+    "nhiet_do": 22,
+    "anh_sang": 1200,
+    "trang_thai": "Tốt",
+    "loi_khuyen": "Điều kiện lý tưởng! Cây đang phát triển khỏe mạnh. Tiếp tục duy trì chế độ chăm sóc hiện tại.",
+    "hanh_dong": "Không cần điều chỉnh"
+  },
+  {
+    "do_am": 68,
+    "nhiet_do": 20,
+    "anh_sang": 1400,
+    "trang_thai": "Tốt",
+    "loi_khuyen": "Môi trường hoàn hảo cho cây ưa bóng. Lá cây sẽ xanh tươi và phát triển đều.",
+    "hanh_dong": "Không cần điều chỉnh"
+  },
+  {
+    "do_am": 70,
+    "nhiet_do": 23,
+    "anh_sang": 1100,
+    "trang_thai": "Tốt",
+    "loi_khuyen": "Các chỉ số đều ở mức tối ưu. Cây sẽ ra lá mới và sinh trưởng tốt.",
+    "hanh_dong": "Không cần điều chỉnh"
+  },
+  {
+    "do_am": 30,
+    "nhiet_do": 22,
+    "anh_sang": 1200,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Độ ẩm đất quá thấp! Lá cây có thể héo và chuyển vàng. Tưới nước ngay.",
+    "hanh_dong": "Tưới nước đầy đủ, kiểm tra hệ thống tưới"
+  },
+  {
+    "do_am": 25,
+    "nhiet_do": 24,
+    "anh_sang": 1000,
+    "trang_thai": "Nguy hiểm",
+    "loi_khuyen": "Đất quá khô! Nguy cơ cây bị chết. Tưới nước nhiều lần với lượng vừa phải.",
+    "hanh_dong": "Tưới nước khẩn cấp, phun sương lên lá"
+  },
+  {
+    "do_am": 35,
+    "nhiet_do": 21,
+    "anh_sang": 1300,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Cần bổ sung nước. Đất đang khô, rễ cây có thể bị stress.",
+    "hanh_dong": "Tưới nước, tăng tần suất tưới"
+  },
+  {
+    "do_am": 85,
+    "nhiet_do": 22,
+    "anh_sang": 1200,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Độ ẩm quá cao! Nguy cơ thối rễ và nấm bệnh. Giảm lượng nước tưới.",
+    "hanh_dong": "Ngừng tưới, tăng thông gió, kiểm tra thoát nước"
+  },
+  {
+    "do_am": 90,
+    "nhiet_do": 23,
+    "anh_sang": 1100,
+    "trang_thai": "Nguy hiểm",
+    "loi_khuyen": "Đất quá ướt! Rễ có thể bị ngạt và thối. Cần xử lý ngay để cứu cây.",
+    "hanh_dong": "Ngừng tưới, cải thiện thoát nước, xem xét thay đất"
+  },
+  {
+    "do_am": 82,
+    "nhiet_do": 20,
+    "anh_sang": 1400,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Độ ẩm hơi cao. Giảm lượng nước để tránh bệnh nấm.",
+    "hanh_dong": "Giảm tần suất tưới, tăng thông gió"
+  },
+  {
+    "do_am": 65,
+    "nhiet_do": 12,
+    "anh_sang": 1200,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Nhiệt độ quá thấp cho cây ưa bóng! Cây có thể bị sốc lạnh, lá rũ xuống.",
+    "hanh_dong": "Di chuyển cây vào nơi ấm hơn (18-24°C)"
+  },
+  {
+    "do_am": 68,
+    "nhiet_do": 10,
+    "anh_sang": 1100,
+    "trang_thai": "Nguy hiểm",
+    "loi_khuyen": "Nhiệt độ nguy hiểm thấp! Cây có thể bị tổn thương nghiêm trọng hoặc chết.",
+    "hanh_dong": "Chuyển ngay vào môi trường ấm, tránh thay đổi nhiệt độ đột ngột"
+  },
+  {
+    "do_am": 70,
+    "nhiet_do": 14,
+    "anh_sang": 1300,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Nhiệt độ hơi thấp. Tốc độ sinh trưởng của cây sẽ chậm lại.",
+    "hanh_dong": "Tăng nhiệt độ lên 18-24°C"
+  },
+  {
+    "do_am": 65,
+    "nhiet_do": 30,
+    "anh_sang": 1200,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Nhiệt độ quá cao! Cây có thể bị stress nhiệt, lá héo và cháy lá.",
+    "hanh_dong": "Di chuyển cây vào nơi mát hơn, tăng độ ẩm"
+  },
+  {
+    "do_am": 68,
+    "nhiet_do": 33,
+    "anh_sang": 1100,
+    "trang_thai": "Nguy hiểm",
+    "loi_khuyen": "Nhiệt độ nguy hiểm cao! Cây có thể bị cháy lá và héo nhanh.",
+    "hanh_dong": "Chuyển ngay vào nơi mát, phun sương, tăng thông gió"
+  },
+  {
+    "do_am": 62,
+    "nhiet_do": 29,
+    "anh_sang": 1000,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Nhiệt độ hơi cao. Cây có thể bị stress nhẹ.",
+    "hanh_dong": "Hạ nhiệt độ xuống 18-24°C, tăng độ ẩm"
+  },
+  {
+    "do_am": 65,
+    "nhiet_do": 22,
+    "anh_sang": 400,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Ánh sáng quá yếu! Cây sẽ vươn dài bất thường (etiolation), lá nhạt màu.",
+    "hanh_dong": "Tăng ánh sáng lên 1000-1500 lux"
+  },
+  {
+    "do_am": 68,
+    "nhiet_do": 21,
+    "anh_sang": 300,
+    "trang_thai": "Nguy hiểm",
+    "loi_khuyen": "Ánh sáng quá thấp! Cây không thể quang hợp hiệu quả, sẽ yếu dần.",
+    "hanh_dong": "Di chuyển cây gần nguồn sáng hơn hoặc bổ sung đèn LED"
+  },
+  {
+    "do_am": 70,
+    "nhiet_do": 23,
+    "anh_sang": 450,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Cần thêm ánh sáng. Cây có thể sinh trưởng chậm và yếu ớt.",
+    "hanh_dong": "Tăng cường độ ánh sáng lên 1000-1500 lux"
+  },
+  {
+    "do_am": 65,
+    "nhiet_do": 22,
+    "anh_sang": 2500,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Ánh sáng quá mạnh cho cây ưa bóng! Lá có thể bị cháy, xuất hiện đốm nâu.",
+    "hanh_dong": "Giảm ánh sáng xuống 1000-1500 lux, che bớt ánh sáng"
+  },
+  {
+    "do_am": 68,
+    "nhiet_do": 23,
+    "anh_sang": 3000,
+    "trang_thai": "Nguy hiểm",
+    "loi_khuyen": "Ánh sáng nguy hiểm cao! Lá bị cháy nghiêm trọng, cây có thể chết.",
+    "hanh_dong": "Di chuyển ngay vào chỗ bóng hơn, tránh ánh sáng trực tiếp"
+  },
+  {
+    "do_am": 70,
+    "nhiet_do": 21,
+    "anh_sang": 2200,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Ánh sáng hơi mạnh. Cây có thể bị stress ánh sáng.",
+    "hanh_dong": "Giảm cường độ ánh sáng xuống 1000-1500 lux"
+  },
+  {
+    "do_am": 35,
+    "nhiet_do": 30,
+    "anh_sang": 2500,
+    "trang_thai": "Nguy hiểm",
+    "loi_khuyen": "Khủng hoảng! Đất khô, nhiệt độ cao và ánh sáng quá mạnh. Cây đang trong tình trạng stress nghiêm trọng.",
+    "hanh_dong": "Tưới nước ngay, di chuyển vào chỗ mát và bóng hơn, phun sương"
+  },
+  {
+    "do_am": 85,
+    "nhiet_do": 12,
+    "anh_sang": 400,
+    "trang_thai": "Nguy hiểm",
+    "loi_khuyen": "Nhiều vấn đề nghiêm trọng! Đất quá ướt, lạnh và thiếu sáng. Nguy cơ thối rễ và nấm bệnh cao.",
+    "hanh_dong": "Ngừng tưới, chuyển vào môi trường ấm và sáng hơn, cải thiện thoát nước"
+  },
+  {
+    "do_am": 40,
+    "nhiet_do": 14,
+    "anh_sang": 1200,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Đất hơi khô và nhiệt độ thấp. Cây sinh trưởng chậm.",
+    "hanh_dong": "Tưới nước và di chuyển vào nơi ấm hơn"
+  },
+  {
+    "do_am": 75,
+    "nhiet_do": 28,
+    "anh_sang": 1800,
+    "trang_thai": "Cảnh báo",
+    "loi_khuyen": "Độ ẩm hơi cao, nhiệt độ và ánh sáng ở mức cao. Cần điều chỉnh nhẹ.",
+    "hanh_dong": "Giảm tưới, hạ nhiệt độ và che bớt ánh sáng"
+  },
+  {
+    "do_am": 58,
+    "nhiet_do": 18,
+    "anh_sang": 1000,
+    "trang_thai": "Khá tốt",
+    "loi_khuyen": "Các chỉ số ở mức khá tốt, gần tối ưu. Cây phát triển ổn định.",
+    "hanh_dong": "Có thể tăng nhẹ độ ẩm để đạt mức tối ưu"
+  },
+  {
+    "do_am": 72,
+    "nhiet_do": 24,
+    "anh_sang": 1500,
+    "trang_thai": "Tốt",
+    "loi_khuyen": "Điều kiện tốt, ở ngưỡng cao nhưng vẫn an toàn cho cây.",
+    "hanh_dong": "Tiếp tục duy trì, theo dõi thường xuyên"
+  },
+  {
+    "do_am": 42,
+    "nhiet_do": 16,
+    "anh_sang": 600,
+    "trang_thai": "Trung bình",
+    "loi_khuyen": "Các chỉ số ở mức thấp nhưng chưa nguy hiểm. Cây có thể sinh trưởng chậm.",
+    "hanh_dong": "Tăng độ ẩm, nhiệt độ và ánh sáng lên mức tối ưu"
+  },
+  {
+    "do_am": 78,
+    "nhiet_do": 26,
+    "anh_sang": 1900,
+    "trang_thai": "Cảnh báo nhẹ",
+    "loi_khuyen": "Các chỉ số ở mức cao, cần theo dõi sát để tránh vượt ngưỡng an toàn.",
+    "hanh_dong": "Giảm nhẹ độ ẩm, nhiệt độ và ánh sáng"
+  }
+]

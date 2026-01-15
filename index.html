@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>IoT Dashboard - Hệ Thống Giám Sát Thông Minh</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- MQTT.js -->
+    <script src="https://unpkg.com/mqtt@5.3.0/dist/mqtt.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+      <div class="loading-content">
+        <div class="loading-icon">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <h2>Đang kết nối hệ thống IoT...</h2>
+        <div class="loading-bar">
+          <div class="loading-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nature Effects Background -->
+    <div class="nature-effects">
+      <div id="celestialBody" class="celestial-body sun"></div>
+      <div class="clouds">
+        <div class="cloud cloud1">☁️</div>
+        <div class="cloud cloud2">☁️</div>
+        <div class="cloud cloud3">☁️</div>
+        <div class="cloud cloud4">☁️</div>
+        <div class="cloud cloud5">☁️</div>
+      </div>
+      <div id="leaves" class="leaves"></div>
+      <div id="ferns" class="ferns"></div>
+      <div id="hostas" class="hostas"></div>
+      <div id="moss" class="moss-container"></div>
+      <div id="butterflies" class="butterflies"></div>
+      <div id="fogEffect" class="fog-effect"></div>
+      <div id="heatWarning" class="heat-warning"></div>
+      <div id="brightLight" class="bright-light"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>🌿 IoT Dashboard</h1>
+          <p class="subtitle">Hệ Thống Giám Sát Môi Trường Thông Minh</p>
+          <div class="datetime-display">
+            <div class="date-info">
+              <i class="fas fa-calendar-alt"></i>
+              <span id="currentDate">--</span>
+            </div>
+            <div class="time-info">
+              <i class="fas fa-clock"></i>
+              <span id="currentTime">--:--:--</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-center">
+          <div class="header-lamp-control">
+            <h3><i class="fas fa-lightbulb"></i> Điều Khiển Đèn</h3>
+            <div class="lamp-switch">
+              <label class="switch">
+                <input type="checkbox" id="lampToggle" />
+                <span class="slider"></span>
+              </label>
+              <span id="lampStatus">Tắt</span>
+            </div>
+            <div class="lamp-modes">
+              <button id="autoMode" class="btn btn-primary active">
+                <i class="fas fa-magic"></i> Tự Động
+              </button>
+              <button id="manualMode" class="btn btn-secondary">
+                <i class="fas fa-hand-pointer"></i> Thủ Công
+              </button>
+            </div>
+            <div id="lockTimer" class="lock-timer" style="display: none;">
+              <i class="fas fa-lock"></i>
+              <span>Khóa: <span id="lockTime">10:00</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <button id="toggleTheme" class="theme-toggle" title="Chuyển chế độ sáng/tối">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div id="connectionStatus" class="connection-status disconnected">
+          <i class="fas fa-wifi-slash"></i>
+          <span>Đang kết nối...</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">
+          <i class="fas fa-filter"></i>
+          <span>Làm mượt dữ liệu: Bật</span>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Temperature Card -->
+        <div class="card card-temperature">
+          <div class="card-header">
+            <h3><i class="fas fa-thermometer-half"></i> Nhiệt Độ</h3>
+          </div>
+          <div class="card-body">
+            <div class="value value-temperature" id="tempValue">--°C</div>
+            <div class="status" id="tempStatus">Đang đo...</div>
+            <div class="time" id="tempTime">--</div>
+          </div>
+        </div>
+
+        <!-- Humidity Card -->
+        <div class="card card-humidity">
+          <div class="card-header">
+            <h3><i class="fas fa-tint"></i> Độ Ẩm</h3>
+          </div>
+          <div class="card-body">
+            <div class="value value-humidity" id="humidityValue">--%</div>
+            <div class="status" id="humidityStatus">Đang đo...</div>
+            <div class="time" id="humidityTime">--</div>
+          </div>
+        </div>
+
+        <!-- Light Card -->
+        <div class="card card-light">
+          <div class="card-header">
+            <h3><i class="fas fa-sun"></i> Ánh Sáng</h3>
+          </div>
+          <div class="card-body">
+            <div class="value value-light" id="luxValue">-- lx</div>
+            <div class="status" id="luxStatus">Đang đo...</div>
+            <div class="time" id="luxTime">--</div>
+          </div>
+        </div>
+
+        <!-- Alert Card -->
+        <div id="alertCard" class="card alert-card">
+          <div class="card-header">
+            <h3><i class="fas fa-exclamation-triangle"></i> Cảnh Báo</h3>
+          </div>
+          <div class="card-body" id="alertContent">
+            <p>Đang kiểm tra hệ thống...</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- AI Insights -->
+      <div class="dashboard-grid ai-insights">
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-brain"></i> Phân Tích AI & Dự Báo</h3>
+          </div>
+          <div class="card-body" id="aiContent">
+            <p>🤖 Đang thu thập dữ liệu để phân tích...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="dashboard-grid chart-card">
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-chart-line"></i> Biểu Đồ Theo Dõi</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="sensorChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log Section -->
+      <div class="dashboard-grid log-section">
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-history"></i> Lịch Sử Dữ Liệu</h3>
+            <div style="display: flex; gap: 0.5rem">
+              <button id="exportLog" class="btn btn-primary">
+                <i class="fas fa-download"></i> Xuất CSV
+              </button>
+              <button id="clearLog" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Xóa
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div style="margin-bottom: 1rem; padding: 0.75rem; background: var(--bg-accent); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <span id="dataStatusInfo" style="font-weight: 600; color: var(--text-secondary);">
+                <i class="fas fa-database"></i> Lưu trữ 24 giờ - Tự động xuất CSV mỗi ngày
+              </span>
+              <span id="nextExportInfo" style="font-size: 0.9rem; color: var(--text-muted);"></span>
+            </div>
+            <div class="log-container">
+              <table id="logTable">
+                <thead>
+                  <tr>
+                    <th>Thời Gian</th>
+                    <th>Nhiệt Độ</th>
+                    <th>Độ Ẩm</th>
+                    <th>Ánh Sáng</th>
+                    <th>Chế Độ</th>
+                    <th>Đèn</th>
+                  </tr>
+                </thead>
+                <tbody id="logTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem">
+                      Chưa có dữ liệu...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="script.js?v=3.0" type="module"></script>
+  </body>
+</html>

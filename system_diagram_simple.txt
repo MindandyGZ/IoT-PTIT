@@ -1,0 +1,120 @@
+╔═══════════════════════════════════════════════════════════════════════════════════════╗
+║                        SƠ ĐỒ KIẾN TRÚC HỆ THỐNG IOT DASHBOARD                         ║
+╚═══════════════════════════════════════════════════════════════════════════════════════╝
+
+
+                          ┌─────────────────┐
+                          │  MQTT Broker    │
+                          │  broker.emqx.io │
+                          │   Port: 1883    │
+                          └────────┬────────┘
+                                   │
+                ┌──────────────────┼──────────────────┐
+                │                  │                  │
+         PubSubClient          Subscribe          Publish
+              MQTT               Topics            Topics
+                │                  │                  │
+                ↓                  ↓                  ↓
+    ┌─────────────────────┐                  ┌──────────────┐
+    │  ESP32-C3 Super     │                  │ Web Server   │
+    │  Mini               │                  │ (Backend)    │
+    │                     │   MQTT message   │              │
+    │  ┌───────────────┐  │ ───────────────> │  ┌────────┐  │
+    │  │ DHT11         │  │                  │  │ Python │  │
+    │  │ Temp & Humid  │  │ <─────────────── │  │   or   │  │
+    │  └───────────────┘  │   Control CMD    │  │Node.js │  │
+    │                     │                  │  └────────┘  │
+    │  ┌───────────────┐  │                  │              │
+    │  │ BH1750        │  │                  └──────┬───────┘
+    │  │ Light Sensor  │  │                         │
+    │  └───────────────┘  │                    Store Data
+    │                     │                         │
+    │  ┌───────────────┐  │                         ↓
+    │  │ OLED SSD1306  │  │                  ┌──────────────┐
+    │  │ 128x64 Display│  │                  │    MySQL     │
+    │  └───────────────┘  │                  │   Database   │
+    │                     │                  └──────────────┘
+    │  ┌───────────────┐  │                         │
+    │  │ LED Warning   │  │                    Read Data
+    │  │ (Temp > 27°C) │  │                         │
+    │  └───────────────┘  │                         ↓
+    │                     │                  ┌──────────────┐
+    │  ┌───────────────┐  │   HTTP API      │     User     │
+    │  │ LED Light     │  │ <─────────────> │              │
+    │  │ (Auto/Manual) │  │  Requests/      │ Web Dashboard│
+    │  └───────────────┘  │  Responses      │              │
+    └─────────────────────┘                  └──────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════════════╗
+║                                  MQTT TOPICS                                          ║
+╚═══════════════════════════════════════════════════════════════════════════════════════╝
+
+ESP32 PUBLISH → Server:
+  📤 esp/sensor/data      → {"tempC":25.5,"humidity":60,"lux":150,"mode":"auto","light":"on"}
+  📤 esp/state/light      → "on" / "off"
+
+Server PUBLISH → ESP32:
+  📥 esp/control/mode     → "auto" / "manual"
+  📥 esp/control/light    → "on" / "off"
+
+
+╔═══════════════════════════════════════════════════════════════════════════════════════╗
+║                              LUỒNG HOẠT ĐỘNG                                         ║
+╚═══════════════════════════════════════════════════════════════════════════════════════╝
+
+1. ESP32 đọc dữ liệu từ các cảm biến (mỗi 500ms)
+   └─> DHT11: Nhiệt độ, độ ẩm
+   └─> BH1750: Cường độ ánh sáng (lux)
+
+2. ESP32 gửi dữ liệu qua MQTT
+   └─> Publish đến topic "esp/sensor/data"
+   └─> Broker nhận và chuyển tiếp đến Web Server
+
+3. Web Server xử lý dữ liệu
+   └─> Lưu vào MySQL Database
+   └─> Hiển thị real-time trên Dashboard
+
+4. User điều khiển qua Web Dashboard
+   └─> Chọn chế độ Auto/Manual
+   └─> Bật/Tắt đèn (nếu ở chế độ Manual)
+   └─> Web Server publish lệnh qua MQTT
+
+5. ESP32 nhận lệnh điều khiển
+   └─> Callback xử lý message từ MQTT
+   └─> Thực hiện hành động (bật/tắt đèn)
+   └─> Publish trạng thái mới về Server
+
+
+╔═══════════════════════════════════════════════════════════════════════════════════════╗
+║                            CHẾ ĐỘ HOẠT ĐỘNG                                         ║
+╚═══════════════════════════════════════════════════════════════════════════════════════╝
+
+🔄 AUTO MODE:
+   • Đèn TỰ ĐỘNG BẬT khi ánh sáng < 100 lux
+   • Đèn TỰ ĐỘNG TẮT khi ánh sáng ≥ 100 lux
+
+🔧 MANUAL MODE:
+   • User điều khiển đèn qua Dashboard
+   • Nếu TẮT thủ công → Khóa Auto trong 10 phút
+   • Sau 10 phút → Tự động mở khóa
+
+⚠️  CẢNH BÁO NHIỆT ĐỘ:
+   • LED Warning nhấp nháy (500ms) khi temp > 27°C
+
+
+╔═══════════════════════════════════════════════════════════════════════════════════════╗
+║                          THÔNG TIN KẾT NỐI                                           ║
+╚═══════════════════════════════════════════════════════════════════════════════════════╝
+
+WiFi SSID:        Minh
+MQTT Broker:      broker.emqx.io:1883
+Client ID:        ESP_Sensor_Client
+I2C Interface:    SDA = GPIO 8, SCL = GPIO 9
+
+Hardware Pins:
+  • DHT11:         GPIO 1
+  • LED Warning:   GPIO A2
+  • LED Light:     GPIO A0
+  • BH1750:        I2C (0x23)
+  • OLED:          I2C (0x3C)

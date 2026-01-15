@@ -1,0 +1,1511 @@
+/* ========================== CSS VARIABLES ========================== */
+:root {
+  /* Light Theme - Modern Minimalist */
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --bg-accent: #f0f4f8;
+  --text-primary: #1a2332;
+  --text-secondary: #4a5568;
+  --text-muted: #7a8596;
+  --border-color: #e2e8f0;
+  --accent-color: #10b981;
+  --accent-light: #d1fae5;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+  --success-color: #10b981;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 32px rgba(0, 0, 0, 0.12);
+
+  /* Sensor Colors */
+  --color-temperature: #ef4444;
+  --color-temperature-light: rgba(239, 68, 68, 0.1);
+  --color-humidity: #3b82f6;
+  --color-humidity-light: rgba(59, 130, 246, 0.1);
+  --color-light: #f59e0b;
+  --color-light-light: rgba(245, 158, 11, 0.1);
+}
+
+[data-theme="dark"] {
+  /* Dark Theme - Sophisticated */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-accent: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #475569;
+  --accent-color: #10b981;
+  --accent-light: #064e3b;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+  --success-color: #10b981;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark theme adjustments for plants - more visible in dark mode */
+[data-theme="dark"] .nature-effects {
+  background: linear-gradient(180deg, 
+    rgba(34, 139, 34, 0.12) 0%,
+    rgba(46, 125, 50, 0.16) 20%,
+    rgba(27, 94, 32, 0.2) 40%,
+    rgba(22, 82, 28, 0.24) 60%,
+    rgba(19, 70, 24, 0.28) 80%,
+    rgba(15, 58, 20, 0.3) 100%);
+}
+
+[data-theme="dark"] .fern {
+  opacity: 0.22;
+}
+
+[data-theme="dark"] .hosta {
+  opacity: 0.2;
+}
+
+[data-theme="dark"] .moss {
+  opacity: 0.16;
+}
+
+[data-theme="dark"] .leaf {
+  opacity: 0.16;
+}
+
+/* ========================== GLOBAL STYLES ========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========================== LOADING SCREEN ========================== */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+.loading-content {
+  text-align: center;
+  padding: 2rem;
+}
+
+.loading-icon {
+  font-size: 4rem;
+  color: var(--accent-color);
+  animation: spin 2s linear infinite;
+  margin-bottom: 1rem;
+}
+
+.loading-bar {
+  width: 300px;
+  height: 4px;
+  background: var(--bg-accent);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.loading-progress {
+  height: 100%;
+  background: var(--accent-color);
+  width: 0%;
+  animation: loadingProgress 3s ease-in-out infinite;
+}
+
+/* ========================== NATURE EFFECTS ========================== */
+.nature-effects {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(180deg, 
+    rgba(34, 139, 34, 0.08) 0%,
+    rgba(46, 125, 50, 0.12) 20%,
+    rgba(27, 94, 32, 0.15) 40%,
+    rgba(22, 82, 28, 0.18) 60%,
+    rgba(19, 70, 24, 0.2) 80%,
+    rgba(15, 58, 20, 0.22) 100%);
+}
+
+/* Shade-loving plants background pattern with forest depth */
+.nature-effects::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(ellipse at 15% 20%, rgba(34, 139, 34, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 30%, rgba(27, 94, 32, 0.1) 0%, transparent 45%),
+    radial-gradient(ellipse at 40% 70%, rgba(46, 125, 50, 0.09) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(22, 82, 28, 0.07) 0%, transparent 40%),
+    radial-gradient(ellipse at 30% 50%, rgba(19, 70, 24, 0.06) 0%, transparent 35%);
+  animation: forestBreath 12s ease-in-out infinite;
+}
+
+/* Add a subtle texture overlay for organic feel */
+.nature-effects::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(90deg, rgba(34, 139, 34, 0.01) 0px, transparent 2px, transparent 4px),
+    repeating-linear-gradient(0deg, rgba(27, 94, 32, 0.01) 0px, transparent 2px, transparent 4px);
+  opacity: 0.5;
+  animation: textureShift 20s linear infinite;
+}
+
+/* Improved sun/moon styling with glow effect */
+.celestial-body {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  width: 5rem;
+  height: 5rem;
+  opacity: 0.15;
+  animation: float 8s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(255, 200, 0, 0.3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+/* Style for circular sun */
+.celestial-body.sun {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 240, 100, 0.8), rgba(255, 200, 0, 0.6));
+  box-shadow: 0 0 30px rgba(255, 200, 0, 0.4), 0 0 60px rgba(255, 200, 0, 0.2), inset -2px -2px 8px
+    rgba(255, 150, 0, 0.3);
+}
+
+.celestial-body.sun::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 45deg, rgba(255, 255, 150, 0.3) 45deg 90deg);
+  animation: sunRotate 30s linear infinite;
+}
+
+.celestial-body.moon {
+  background: radial-gradient(circle at 35% 35%, rgba(220, 230, 255, 0.9), rgba(200, 210, 255, 0.5));
+  filter: drop-shadow(0 0 30px rgba(200, 220, 255, 0.3));
+  box-shadow: 0 0 30px rgba(200, 220, 255, 0.3), 0 0 60px rgba(200, 220, 255, 0.1), inset -2px -2px 8px
+    rgba(150, 180, 255, 0.3);
+}
+
+.celestial-body.moon::before {
+  content: "";
+  position: absolute;
+  width: 35%;
+  height: 35%;
+  background: var(--bg-primary);
+  border-radius: 50%;
+  top: 15%;
+  right: 15%;
+  box-shadow: -2px -2px 8px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes sunRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.clouds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.04;
+  animation: cloudFloat 20s linear infinite;
+}
+
+.cloud1 {
+  top: 15%;
+  animation-delay: 0s;
+  animation-duration: 25s;
+}
+.cloud2 {
+  top: 25%;
+  animation-delay: -5s;
+  animation-duration: 30s;
+}
+.cloud3 {
+  top: 35%;
+  animation-delay: -10s;
+  animation-duration: 20s;
+}
+.cloud4 {
+  top: 20%;
+  animation-delay: -15s;
+  animation-duration: 35s;
+}
+.cloud5 {
+  top: 30%;
+  animation-delay: -20s;
+  animation-duration: 28s;
+}
+
+.leaves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.leaf {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: leafFloat 10s ease-in-out infinite;
+  opacity: 0.12;
+  filter: drop-shadow(0 2px 4px rgba(34, 139, 34, 0.2));
+  transform-origin: center center;
+}
+
+/* Shade-loving plant elements with realistic wind animation */
+.fern {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: swayInWind 5s ease-in-out infinite;
+  opacity: 0.18;
+  filter: drop-shadow(0 3px 10px rgba(46, 125, 50, 0.4));
+  transform-origin: bottom center;
+}
+
+.hosta {
+  position: absolute;
+  font-size: 2rem;
+  animation: gentleSway 6s ease-in-out infinite;
+  opacity: 0.15;
+  filter: drop-shadow(0 2px 8px rgba(27, 94, 32, 0.4));
+  transform-origin: bottom center;
+}
+
+.moss {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: mossWave 7s ease-in-out infinite;
+  opacity: 0.12;
+  filter: drop-shadow(0 1px 4px rgba(34, 139, 34, 0.3));
+}
+
+.ferns,
+.hostas,
+.moss-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.butterflies {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.butterfly {
+  position: absolute;
+  font-size: 1.2rem;
+  animation: flutter 12s ease-in-out infinite;
+  opacity: 0.02;
+}
+
+.fog-effect,
+.heat-warning,
+.bright-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+.fog-effect.active {
+  opacity: 0.08;
+  animation: fogPulse 3s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+}
+
+.heat-warning.active {
+  opacity: 0.05;
+  animation: heatPulse 1s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(255, 68, 68, 0.3) 0%, transparent 70%);
+}
+
+.bright-light.active {
+  opacity: 0.08;
+  animation: brightFlash 0.5s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(255, 255, 0, 0.4) 0%, transparent 50%);
+}
+
+/* ========================== CONTAINER ========================== */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+/* ========================== HEADER ========================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+
+.header-left {
+  flex: 1;
+  min-width: 200px;
+}
+
+.header-left h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.datetime-display {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.date-info,
+.time-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.date-info i,
+.time-info i {
+  color: var(--accent-color);
+  font-size: 1rem;
+}
+
+.time-info {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+#currentTime {
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.header-center {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-lamp-control {
+  background: linear-gradient(135deg, 
+    rgba(16, 185, 129, 0.05) 0%, 
+    rgba(16, 185, 129, 0.02) 100%);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+  min-width: 320px;
+}
+
+.header-lamp-control h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-lamp-control h3 i {
+  color: var(--accent-color);
+}
+
+.header-lamp-control .lamp-switch {
+  margin-bottom: 1rem;
+}
+
+.header-lamp-control .lamp-modes {
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.header-lamp-control .lock-timer {
+  margin-top: 0.75rem;
+}
+
+.header-right {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 1rem;
+}
+
+/* ========================== STATUS BAR ========================== */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.connection-status.connected {
+  background: var(--accent-light);
+  color: var(--success-color);
+  animation: pulse 2s infinite;
+}
+
+.connection-status.disconnected {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+}
+
+.theme-toggle {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+/* ========================== DASHBOARD GRID ========================== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ========================== CARDS ========================== */
+.card {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Card-specific color schemes */
+.card-temperature {
+  border-left: 4px solid var(--color-temperature);
+}
+
+.card-humidity {
+  border-left: 4px solid var(--color-humidity);
+}
+
+.card-light {
+  border-left: 4px solid var(--color-light);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-header i {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+
+.card-temperature .card-header i {
+  color: var(--color-temperature);
+}
+
+.card-humidity .card-header i {
+  color: var(--color-humidity);
+}
+
+.card-light .card-header i {
+  color: var(--color-light);
+}
+
+.card-header h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-body {
+  position: relative;
+}
+
+/* Dynamic animated values with color-coded animations */
+.value {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  animation: valueGlow 1.5s ease-in-out infinite;
+}
+
+.value-temperature {
+  color: var(--color-temperature);
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.value-humidity {
+  color: var(--color-humidity);
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+.value-light {
+  color: var(--color-light);
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+/* Animated color bars for each sensor */
+.card-bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-top: 1rem;
+  animation: barSlide 2s ease-in-out infinite;
+}
+
+.temperature-bar {
+  background: linear-gradient(90deg, var(--color-temperature), rgba(239, 68, 68, 0.3));
+}
+
+.humidity-bar {
+  background: linear-gradient(90deg, var(--color-humidity), rgba(59, 130, 246, 0.3));
+}
+
+.light-bar {
+  background: linear-gradient(90deg, var(--color-light), rgba(245, 158, 11, 0.3));
+}
+
+.status {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.timestamp {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ========================== ALERT CARD ========================== */
+.alert-card {
+  border-left: 4px solid transparent;
+}
+
+.alert-card.warning {
+  border-left-color: var(--warning-color);
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.alert-card.danger {
+  border-left-color: var(--danger-color);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.alert-content {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.alert-content ul {
+  margin: 1rem 0 0 1.5rem;
+  padding: 0;
+}
+
+.alert-content li {
+  margin-bottom: 0.5rem;
+}
+
+/* ========================== LAMP CONTROL ========================== */
+.lamp-switch {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#lampStatus {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #cbd5e1;
+  transition: 0.4s;
+  border-radius: 28px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+.lamp-modes {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.lock-timer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: 8px;
+  color: var(--warning-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ========================== BUTTONS ========================== */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: white;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--border-color);
+}
+
+.btn-primary:hover {
+  background: #f0f4f8;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary.active {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: #f0f4f8;
+  transform: translateY(-2px);
+}
+
+.btn-secondary.active {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+.btn-danger {
+  background: var(--danger-color);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ========================== CHART ========================== */
+.chart-card {
+  grid-column: 1 / -1;
+}
+
+.chart-container {
+  position: relative;
+  height: 400px;
+  width: 100%;
+}
+
+/* ========================== AI INSIGHTS ========================== */
+.ai-insights {
+  grid-column: 1 / -1;
+  margin-bottom: 2rem;
+}
+
+.ai-insights .card-body {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.stat-item {
+  padding: 1rem;
+  background: var(--bg-accent);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  font-size: 0.95rem;
+}
+
+.predictions,
+.recommendations {
+  margin: 1.5rem 0;
+}
+
+.predictions ul,
+.recommendations ul {
+  margin: 0.75rem 0 0 1.5rem;
+  padding: 0;
+}
+
+.predictions li,
+.recommendations li {
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+/* ========================== LOG SECTION ========================== */
+.log-section {
+  grid-column: 1 / -1;
+}
+
+.log-container {
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  position: relative;
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px; /* Account for sticky header */
+}
+
+/* Custom scrollbar for log container */
+.log-container::-webkit-scrollbar {
+  width: 10px;
+}
+
+.log-container::-webkit-scrollbar-track {
+  background: var(--bg-accent);
+  border-radius: 10px;
+}
+
+.log-container::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 10px;
+  border: 2px solid var(--bg-accent);
+}
+
+.log-container::-webkit-scrollbar-thumb:hover {
+  background: var(--success-color);
+}
+
+#logTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+#logTable th {
+  background: var(--accent-color);
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#logTable td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.3s ease;
+}
+
+#logTable tbody tr {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#logTable tbody tr:hover {
+  background: var(--bg-accent);
+}
+
+#logTable tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="dark"] #logTable tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Simple smooth entry effect for new row */
+.smooth-entry {
+  animation: smoothEntry 0.5s ease-out forwards;
+  background: linear-gradient(90deg, var(--accent-light), transparent) !important;
+}
+
+/* Simple fade out for old row */
+.smooth-fade-out {
+  animation: smoothFadeOut 0.3s ease-out forwards;
+}
+
+@keyframes massageGlow {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 20px var(--accent-color);
+  }
+  50% {
+    box-shadow: 0 0 25px var(--accent-color);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 10px var(--accent-color);
+  }
+}
+
+/* Wave ripple animation for massage effect */
+@keyframes massageWave {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%) scale(0.8);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateX(50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%) scale(1.2);
+  }
+}
+
+/* ========================== ANIMATIONS ========================== */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loadingProgress {
+  0% {
+    width: 0%;
+  }
+  50% {
+    width: 70%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes cloudFloat {
+  0% {
+    transform: translateX(-100px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px));
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(50px) translateY(-30px) rotate(5deg);
+  }
+  50% {
+    transform: translateX(100px) translateY(0) rotate(-5deg);
+  }
+  75% {
+    transform: translateX(50px) translateY(30px) rotate(5deg);
+  }
+}
+
+@keyframes fogPulse {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes heatPulse {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  50% {
+    opacity: 0.08;
+  }
+}
+
+@keyframes brightFlash {
+  0% {
+    opacity: 0.04;
+  }
+  100% {
+    opacity: 0.08;
+  }
+}
+
+/* New smooth animations for sensor values */
+@keyframes valueGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 10px currentColor;
+  }
+  50% {
+    text-shadow: 0 0 20px currentColor;
+  }
+}
+
+@keyframes barSlide {
+  0%,
+  100% {
+    width: 100%;
+    opacity: 0.8;
+  }
+  50% {
+    width: 80%;
+    opacity: 1;
+  }
+}
+
+/* Smoother log entry animation - Slide in from top */
+@keyframes slideInLog {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Simple smooth entry animation */
+@keyframes smoothEntry {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Simple fade out animation */
+@keyframes smoothFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    max-height: 0;
+    padding: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* Enhanced shade plant animations with realistic wind effects */
+@keyframes swayInWind {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  10% {
+    transform: translateX(-3px) rotate(-2deg) scale(0.98);
+  }
+  20% {
+    transform: translateX(-8px) rotate(-4deg) scale(0.96);
+  }
+  30% {
+    transform: translateX(-12px) rotate(-5deg) scale(0.95);
+  }
+  40% {
+    transform: translateX(-8px) rotate(-3deg) scale(0.97);
+  }
+  50% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  60% {
+    transform: translateX(8px) rotate(3deg) scale(0.97);
+  }
+  70% {
+    transform: translateX(12px) rotate(5deg) scale(0.95);
+  }
+  80% {
+    transform: translateX(8px) rotate(4deg) scale(0.96);
+  }
+  90% {
+    transform: translateX(3px) rotate(2deg) scale(0.98);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  15% {
+    transform: translateX(-5px) translateY(-2px) rotate(-3deg);
+  }
+  35% {
+    transform: translateX(-10px) translateY(-4px) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  65% {
+    transform: translateX(10px) translateY(-3px) rotate(4deg);
+  }
+  85% {
+    transform: translateX(5px) translateY(-2px) rotate(3deg);
+  }
+}
+
+@keyframes mossWave {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.12;
+    filter: brightness(1);
+  }
+  25% {
+    transform: scale(1.02) translateY(-2px);
+    opacity: 0.14;
+    filter: brightness(1.1);
+  }
+  50% {
+    transform: scale(1.05) translateY(-4px);
+    opacity: 0.16;
+    filter: brightness(1.2);
+  }
+  75% {
+    transform: scale(1.02) translateY(-2px);
+    opacity: 0.14;
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes leafFloat {
+  0%, 100% {
+    transform: translateY(-10px) translateX(0) rotate(-5deg);
+    opacity: 0.12;
+  }
+  25% {
+    transform: translateY(5px) translateX(-15px) rotate(10deg);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(10px) translateX(0) rotate(5deg);
+    opacity: 0.1;
+  }
+  75% {
+    transform: translateY(5px) translateX(15px) rotate(-10deg);
+    opacity: 0.15;
+  }
+}
+
+@keyframes forestBreath {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes textureShift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(4px) translateY(4px);
+  }
+}
+
+@keyframes plantGlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+/* ========================== RESPONSIVE DESIGN ========================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .header-left {
+    min-width: auto;
+  }
+
+  .datetime-display {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .date-info,
+  .time-info {
+    font-size: 0.85rem;
+  }
+
+  #currentTime {
+    font-size: 1rem;
+  }
+
+  .header-center {
+    width: 100%;
+  }
+
+  .header-lamp-control {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .header-right {
+    justify-content: center;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .status-bar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .value {
+    font-size: 2rem;
+  }
+
+  .header-left h1 {
+    font-size: 1.8rem;
+  }
+
+  .chart-container {
+    height: 300px;
+  }
+
+  .log-container {
+    max-height: 300px;
+  }
+
+  #logTable {
+    font-size: 0.8rem;
+  }
+
+  #logTable th,
+  #logTable td {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0.75rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .header {
+    padding: 1.5rem;
+  }
+
+  .header-lamp-control {
+    padding: 1rem;
+  }
+
+  .header-lamp-control h3 {
+    font-size: 1rem;
+  }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .value {
+    font-size: 1.8rem;
+  }
+}
+
+/* ========================== UTILITY CLASSES ========================== */
+.hidden {
+  display: none !important;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.fade-out {
+  animation: fadeOut 0.5s ease-out;
+}
+
+/* ========================== SCROLLBAR STYLING ========================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
